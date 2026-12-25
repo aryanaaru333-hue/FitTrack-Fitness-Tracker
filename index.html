@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FitTrack | Beyond Your Limits</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F.</div>
+
+            <div>
+                <h2>FitTrack</h2>
+                <p>Move Better. Live Stronger.</p>
+            </div>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="navigation">
+
+            <button class="nav-link active"
+                    data-page="home">
+                <span>01</span>
+                Home
+            </button>
+
+            <button class="nav-link"
+                    data-page="workout">
+                <span>02</span>
+                Workouts
+            </button>
+
+            <button class="nav-link"
+                    data-page="progress">
+                <span>03</span>
+                Progress
+            </button>
+
+            <button class="nav-link"
+                    data-page="calories">
+                <span>04</span>
+                Calories
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>BETTER EVERY DAY.</p>
+            <h3>Small steps create
+                big changes.</h3>
+            <span>YOUR JOURNEY STARTS HERE.</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Home Page -->
+        <section id="home" class="page active">
+
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">YOUR FITNESS. YOUR RULES.</p>
+                    <h1>Beyond Your <span>Limits.</span></h1>
+                    <p>Every move brings you closer to your goals.</p>
+                </div>
+
+                <div class="header-tag">
+                    <span class="status-dot"></span>
+                    READY TO MOVE
+                </div>
+            </header>
+
+
+            <!-- Hero -->
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <p class="hero-label">
+                        BUILT FOR YOUR JOURNEY
+                    </p>
+
+                    <h2>
+                        Small Steps.<br>
+                        Big <span>Results.</span>
+                    </h2>
+
+                    <p>
+                        Build better habits, track your activity
+                        and celebrate your progress, one day at a time.
+                    </p>
+
+                    <button id="startWorkout"
+                            class="primary-btn">
+                        Start Your Workout
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+                <div class="hero-number">01 / THE JOURNEY</div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">THE NUMBERS THAT MATTER</p>
+                        <h2>Your Fitness Snapshot</h2>
+                        <p>A quick look at everything you've achieved.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>WORKOUTS</span>
+                            <span class="stat-icon">↗️</span>
+                        </div>
+
+                        <h3 id="totalWorkouts">0</h3>
+                        <p>Sessions completed</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>ACTIVE MINUTES</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+
+                        <h3 id="totalMinutes">0</h3>
+                        <p>Minutes of movement</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>FOOD CALORIES</span>
+                            <span class="stat-icon">✦</span>
+                        </div>
+
+                        <h3 id="totalCalories">0</h3>
+                        <p>Calories logged today</p>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- Weekly Chart -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">CONSISTENCY CREATES CHANGE</p>
+                        <h2>Your Activity, Visualized</h2>
+                        <p>See how your weekly activity is taking shape.</p>
+                    </div>
+                </div>
+
+                <div class="content-card chart-card">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DON'T WAIT FOR TOMORROW</p>
+                        <h2>Make Your Next Move</h2>
+                        <p>Take control of your routine with quick actions.</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+
+                    <button id="quickWorkout"
+                            class="quick-card">
+
+                        <span class="quick-icon">01</span>
+
+                        <div>
+                            <h3>Log a Workout</h3>
+                            <p>Make every session count.</p>
+                        </div>
+
+                        <span class="quick-arrow">↗️</span>
+
+                    </button>
+
+                    <button id="quickCalories"
+                            class="quick-card">
+
+                        <span class="quick-icon">02</span>
+
+                        <div>
+                            <h3>Track Your Food</h3>
+                            <p>Stay mindful of your nutrition.</p>
+                        </div>
+
+                        <span class="quick-arrow">↗️</span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Activity -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">EVERY EFFORT COUNTS</p>
+                        <h2>Your Recent Moves</h2>
+                        <p>A little progress is still progress.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div id="recentWorkouts"
+                         class="history-list">
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Workout Page -->
+        <section id="workout" class="page">
+
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">SHOW UP FOR YOURSELF</p>
+                    <h1>Your <span>Workouts.</span></h1>
+                    <p>Track your training and make every session count.</p>
+                </div>
+
+                <div class="header-tag">
+                    01 / MOVE
+                </div>
+            </header>
+
+            <div class="inner-hero workout-hero">
+
+                <p class="eyebrow">PROGRESS STARTS WITH ACTION</p>
+
+                <h2>Stronger than<br>
+                    <span>yesterday.</span>
+                </h2>
+
+                <p>
+                    Log your workouts, build consistency and
+                    see how far you've come.
+                </p>
+
+            </div>
+
+
+            <!-- Workout Form -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LET'S GET MOVING</p>
+                        <h2>Log Your Workout</h2>
+                        <p>Record the effort you put in today.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+
+                    <form id="workoutForm">
+
+                        <div class="form-group">
+                            <label for="workoutName">
+                                Workout Name
+                            </label>
+
+                            <input type="text"
+                                   id="workoutName"
+                                   placeholder="e.g. Running, Yoga"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workoutDuration">
+                                Duration (minutes)
+                            </label>
+
+                            <input type="number"
+                                   id="workoutDuration"
+                                   min="1"
+                                   placeholder="e.g. 30"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workoutCalories">
+                                Calories Burned (kcal)
+                            </label>
+
+                            <input type="number"
+                                   id="workoutCalories"
+                                   min="0"
+                                   placeholder="e.g. 200"
+                                   required>
+                        </div>
+
+                        <button type="submit"
+                                class="primary-btn">
+                            Add Workout
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- Workout History -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LOOK HOW FAR YOU'VE COME</p>
+                        <h2>Your Training History</h2>
+                        <p>Every session tells a part of your story.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div id="workoutHistory"
+                         class="history-list">
+                    </div>
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Progress Page -->
+        <section id="progress" class="page">
+
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">TRUST THE PROCESS</p>
+                    <h1>Your <span>Growth.</span></h1>
+                    <p>Turn your everyday efforts into meaningful progress.</p>
+                </div>
+
+                <div class="header-tag">
+                    02 / GROW
+                </div>
+            </header>
+
+            <div class="inner-hero progress-hero">
+
+                <p class="eyebrow">BETTER EVERY DAY</p>
+
+                <h2>Progress over<br>
+                    <span>perfection.</span>
+                </h2>
+
+                <p>
+                    Understand your activity through simple
+                    charts and celebrate your consistency.
+                </p>
+
+            </div>
+
+
+            <!-- Progress Chart -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR JOURNEY IN NUMBERS</p>
+                        <h2>See Your Progress</h2>
+                        <p>Explore your recorded workout activity.</p>
+                    </div>
+
+                    <select id="chartFilter">
+                        <option value="duration">
+                            Workout Duration
+                        </option>
+
+                        <option value="calories">
+                            Calories Burned
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="content-card chart-card">
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+            </section>
+
+
+            <section class="section-block">
+
+                <div class="content-card quote-card">
+
+                    <p class="eyebrow">A LITTLE REMINDER</p>
+
+                    <h2>
+                        You don't have to be perfect.
+                        You just have to keep going.
+                    </h2>
+
+                    <p>ONE STEP. ONE DAY. ONE MOVE AT A TIME.</p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Calories Page -->
+        <section id="calories" class="page">
+
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">FUEL YOUR EVERYDAY</p>
+                    <h1>Nutrition <span>Tracker.</span></h1>
+                    <p>Understand what you eat and build mindful habits.</p>
+                </div>
+
+                <div class="header-tag">
+                    03 / FUEL
+                </div>
+            </header>
+
+            <div class="inner-hero calories-hero">
+
+                <p class="eyebrow">NOURISH YOUR JOURNEY</p>
+
+                <h2>Good food.<br>
+                    <span>Good energy.</span>
+                </h2>
+
+                <p>
+                    Keep a simple record of your meals
+                    and explore your daily calorie intake.
+                </p>
+
+            </div>
+
+
+            <!-- Calorie Calculator -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">KNOW WHAT YOU EAT</p>
+                        <h2>Calorie Calculator</h2>
+                        <p>Add a food item and its serving quantity.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+
+                    <form id="calorieForm">
+
+                        <div class="form-group">
+
+                            <label for="foodName">
+                                Select Food
+                            </label>
+
+                            <select id="foodName" required>
+
+                                <option value="">
+                                    Choose a food
+                                </option>
+
+                                <option value="apple">
+                                    Apple
+                                </option>
+
+                                <option value="banana">
+                                    Banana
+                                </option>
+
+                                <option value="rice">
+                                    Rice
+                                </option>
+
+                                <option value="roti">
+                                    Roti
+                                </option>
+
+                                <option value="bread">
+                                    Bread
+                                </option>
+
+                                <option value="milk">
+                                    Milk
+                                </option>
+
+                                <option value="egg">
+                                    Egg
+                                </option>
+
+                                <option value="paneer">
+                                    Paneer
+                                </option>
+
+                                <option value="dal">
+                                    Dal
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="foodQuantity">
+                                Quantity
+                            </label>
+
+                            <input type="number"
+                                   id="foodQuantity"
+                                   min="1"
+                                   placeholder="e.g. 1"
+                                   required>
+
+                        </div>
+
+                        <button type="submit"
+                                class="primary-btn">
+                            Add Food
+                            <span>→</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- Food History -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">A MINDFUL DAILY ROUTINE</p>
+                        <h2>Today's Food Log</h2>
+                        <p>Keep track of the foods you've recorded.</p>
+                    </div>
+                </div>
+
+                <div class="content-card calorie-card">
+
+                    <p>TOTAL CALORIES LOGGED</p>
+
+                    <h3 id="dailyCalories">0 kcal</h3>
+
+                    <div id="foodHistory"
+                         class="history-list">
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="main-footer">
+
+            <div>
+                <h3>FitTrack<span>.</span></h3>
+                <p>Move Better. Live Stronger.</p>
+            </div>
+
+            <p>BUILD BETTER HABITS. ONE DAY AT A TIME.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

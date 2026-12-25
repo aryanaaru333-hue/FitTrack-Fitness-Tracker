@@ -1,0 +1,1122 @@
+/* =========================
+   1. Color Palette
+========================= */
+
+:root {
+    --primary: #D9F542;
+    --primary-light: #EAF5B5;
+    --background: #101820;
+    --card: #1C2833;
+    --secondary: #263642;
+    --white: #FFFFFF;
+    --text-dark: #FFFFFF;
+    --text-light: #94A3B8;
+    --border: #334155;
+
+    --sidebar-width: 270px;
+    --radius: 20px;
+    --transition: 0.3s ease;
+}
+
+/* =========================
+   2. Global Reset
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--background);
+}
+
+/* =========================
+   3. Sidebar
+========================= */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 35px 25px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 65px;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--background);
+    font-size: 25px;
+    font-weight: 900;
+    border-radius: 14px;
+}
+
+.brand h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand p {
+    font-size: 9px;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+.menu-title {
+    color: var(--text-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-light);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-link span {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.nav-link:hover {
+    color: var(--white);
+    background: var(--secondary);
+}
+
+.nav-link.active {
+    background: var(--primary);
+    color: var(--background);
+    font-weight: 800;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    border-radius: 16px;
+}
+
+.sidebar-footer > p {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sidebar-footer h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 10px 0 18px;
+}
+
+.sidebar-footer > span {
+    font-size: 9px;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+}
+
+/* =========================
+   4. Main Layout
+========================= */
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 45px 55px;
+    max-width: 1700px;
+}
+
+.page {
+    display: none;
+    animation: pageIn 0.45s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.page-header h1 span {
+    color: var(--primary);
+}
+
+.page-header > div:first-child > p:last-child {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.header-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--text-light);
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 12px var(--primary);
+}
+
+/* =========================
+   5. Home Hero
+========================= */
+
+.hero {
+    min-height: 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 55px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+
+    background-color: var(--card);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(16, 24, 32, 0.25) 0%,
+            rgba(16, 24, 32, 0.1) 42%,
+            rgba(16, 24, 32, 0.15) 100%
+        ),
+        url("../assets/images/fit-track.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 580px;
+}
+
+.hero-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h2 {
+    font-size: clamp(40px, 5.5vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h2 span {
+    color: var(--primary);
+}
+
+.hero-content > p:not(.hero-label) {
+    color: #CBD5E1;
+    font-size: 16px;
+    margin: 22px 0 30px;
+    max-width: 430px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    color: var(--white);
+    font-size: 11px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+}
+
+/* =========================
+   6. Buttons
+========================= */
+
+.primary-btn {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+    padding: 15px 25px;
+    background: var(--primary);
+    color: var(--background);
+    border: 2px solid var(--primary);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: var(--transition);
+}
+
+.primary-btn span {
+    font-size: 22px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.primary-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(217, 245, 66, 0.2);
+}
+
+.primary-btn:hover span {
+    transform: translateX(4px);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   7. Section Headings
+========================= */
+
+.section-block {
+    margin-top: 65px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+}
+
+.section-heading h2 + p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* =========================
+   8. Statistics Cards
+========================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.stat-card {
+    padding: 26px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    background: var(--secondary);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-top > span:first-child {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    color: var(--primary);
+    font-size: 48px;
+    font-weight: 900;
+    margin: 22px 0 5px;
+    line-height: 1.2;
+}
+
+.stat-card > p {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* =========================
+   9. Content Cards
+========================= */
+
+.content-card {
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.content-card:hover {
+    border-color: #526474;
+}
+
+.chart-card {
+    min-height: 350px;
+    position: relative;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+}
+
+/* =========================
+   10. Quick Actions
+========================= */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.quick-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--white);
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.quick-card:hover {
+    background: var(--secondary);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.quick-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--secondary);
+    color: var(--primary);
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.quick-card h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.quick-card p {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.quick-arrow {
+    margin-left: auto;
+    color: var(--primary);
+    font-size: 26px;
+    transition: transform 0.3s ease;
+}
+
+.quick-card:hover .quick-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* =========================
+   11. Inner Page Hero
+========================= */
+
+.inner-hero {
+    padding: 50px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(217, 245, 66, 0.15),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            var(--card),
+            var(--secondary)
+        );
+}
+
+.inner-hero h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+.inner-hero h2 span {
+    color: var(--primary);
+}
+
+.inner-hero > p:last-child {
+    max-width: 550px;
+    color: var(--text-light);
+    margin-top: 18px;
+    font-size: 16px;
+}
+
+/* =========================
+   12. Forms
+========================= */
+
+.form-card {
+    max-width: 850px;
+    padding: 35px;
+}
+
+.form-card form {
+    display: grid;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.section-heading select {
+    width: 100%;
+    padding: 15px 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: #718096;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.section-heading select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(217, 245, 66, 0.1);
+}
+
+.form-group select option,
+.section-heading select option {
+    background: var(--card);
+    color: var(--white);
+}
+
+.form-card .primary-btn {
+    justify-self: start;
+    min-width: 190px;
+    margin-top: 5px;
+}
+
+.section-heading select {
+    width: auto;
+    min-width: 180px;
+    cursor: pointer;
+}
+
+/* =========================
+   13. History Lists
+========================= */
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: var(--text-light);
+}
+
+.history-list:empty::before {
+    content: "Nothing logged yet. Your journey starts here.";
+    display: block;
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Styles for JavaScript-generated items */
+
+.history-item,
+.workout-item,
+.food-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 20px;
+    background: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.history-item:hover,
+.workout-item:hover,
+.food-item:hover {
+    border-color: var(--primary);
+}
+
+.history-item h3,
+.history-item h4,
+.workout-item h3,
+.workout-item h4,
+.food-item h3,
+.food-item h4 {
+    color: var(--white);
+    font-size: 16px;
+}
+
+.history-item p,
+.workout-item p,
+.food-item p {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+/* Delete Buttons */
+
+.delete-btn,
+.delete-button {
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid #EF4444;
+    color: #F87171;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.delete-btn:hover,
+.delete-button:hover {
+    background: #EF4444;
+    color: var(--white);
+}
+
+/* =========================
+   14. Calorie Card
+========================= */
+
+.calorie-card > p:first-child {
+    color: var(--text-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.calorie-card > h3 {
+    color: var(--primary);
+    font-size: 48px;
+    font-weight: 900;
+    margin: 10px 0 25px;
+    line-height: 1.2;
+}
+
+.calorie-card .history-list {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+}
+
+/* =========================
+   15. Quote Card
+========================= */
+
+.quote-card {
+    padding: 45px;
+    background: var(--primary);
+    color: var(--background);
+}
+
+.quote-card .eyebrow {
+    color: #40500C;
+}
+
+.quote-card h2 {
+    max-width: 700px;
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -1px;
+    margin: 15px 0;
+}
+
+.quote-card > p:last-child {
+    color: #40500C;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* =========================
+   16. Footer
+========================= */
+
+.main-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 75px;
+    padding: 30px 0 10px;
+    border-top: 1px solid var(--border);
+}
+
+.main-footer h3 {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.main-footer h3 span {
+    color: var(--primary);
+}
+
+.main-footer p {
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.main-footer > p {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   17. Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* =================================
+   INNER HERO BANNERS
+================================= */
+
+.inner-hero {
+    min-height: 300px;
+    padding: 45px 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid #334155;
+    border-radius: 20px;
+
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+/* WORKOUTS BANNER */
+
+.workout-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(16, 24, 32, 0.15),
+            rgba(16, 24, 32, 0.05)
+        ),
+        url("../images/workouts-banner.png");
+}
+
+/* PROGRESS BANNER */
+
+.progress-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(16, 24, 32, 0.15),
+            rgba(16, 24, 32, 0.05)
+        ),
+        url("../images/progress-banner.png");
+}
+
+/* CALORIES BANNER */
+
+.calories-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(16, 24, 32, 0.15),
+            rgba(16, 24, 32, 0.05)
+        ),
+        url("../assets/images/calories-banner.png");
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .inner-hero {
+        min-height: 260px;
+        padding: 30px 22px;
+        background-position: center;
+    }
+
+}
+/* =========================
+   18. Tablet Responsive
+========================= */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --sidebar-width: 230px;
+    }
+
+    .sidebar {
+        padding: 28px 18px;
+    }
+
+    .main-content {
+        padding: 35px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 40px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+}
+
+/* =========================
+   19. Mobile Responsive
+========================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .menu-title,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 12px 5px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .nav-link span {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 25px;
+    }
+
+    .page-header h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 28px;
+        background-position: 60% center;
+    }
+
+    .hero h2 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-content > p:not(.hero-label) {
+        font-size: 14px;
+    }
+
+    .section-block {
+        margin-top: 45px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .stat-card h3 {
+        font-size: 40px;
+        margin-top: 15px;
+    }
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .content-card {
+        padding: 20px;
+    }
+
+    .inner-hero {
+        padding: 30px 25px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .form-card .primary-btn {
+        width: 100%;
+    }
+
+    .chart-card {
+        min-height: 280px;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 50px;
+    }
+}
+
+/* =========================
+   20. Small Mobile
+========================= */
+
+@media (max-width: 380px) {
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero h2 {
+        font-size: 36px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .quick-card {
+        padding: 16px;
+    }
+}
+
+/* =========================
+   21. Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
