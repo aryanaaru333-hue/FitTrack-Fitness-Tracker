@@ -25,8 +25,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const workoutDuration = document.getElementById("workoutDuration");
     const workoutCalories = document.getElementById("workoutCalories");
 
-    const workoutHistory = document.getElementById("workoutHistory");
     const recentWorkouts = document.getElementById("recentWorkouts");
+    const previousWorkoutsHistory = document.getElementById("previousWorkoutsHistory");
+    const toggleWorkoutHistory = document.getElementById("toggleWorkoutHistory");
+    const workoutHistory = document.getElementById("workoutHistory");
+    const scrollTrainingHistoryButton = document.getElementById("scrollTrainingHistory");
 
     const calorieForm = document.getElementById("calorieForm");
     const foodName = document.getElementById("foodName");
@@ -35,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const dailyCalories = document.getElementById("dailyCalories");
 
     const chartFilter = document.getElementById("chartFilter");
+    const durationButtons = document.querySelectorAll(".duration-btn");
 
     let weeklyChart = null;
     let progressChart = null;
@@ -45,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ======================================
 
     function loadData(key) {
+
         try {
             return JSON.parse(localStorage.getItem(key)) || [];
         } catch (error) {
@@ -56,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let foods = loadData("fittrackFoods");
 
     function saveData() {
+
         localStorage.setItem(
             "fittrackWorkouts",
             JSON.stringify(workouts)
@@ -82,8 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             link.classList.remove("active");
         });
 
-        const selectedPage =
-            document.getElementById(pageName);
+        const selectedPage = document.getElementById(pageName);
 
         if (!selectedPage) return;
 
@@ -99,6 +104,10 @@ document.addEventListener("DOMContentLoaded", () => {
             updateDashboard();
         }
 
+        if (pageName === "workout") {
+            renderWorkouts();
+        }
+
         if (pageName === "progress") {
             updateProgressChart();
         }
@@ -110,8 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     navLinks.forEach(link => {
+
         link.addEventListener("click", event => {
+
             event.preventDefault();
+
             showPage(link.dataset.page);
         });
     });
@@ -135,19 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getToday() {
 
-        const date = new Date();
-
-        const year = date.getFullYear();
-
-        const month = String(
-            date.getMonth() + 1
-        ).padStart(2, "0");
-
-        const day = String(
-            date.getDate()
-        ).padStart(2, "0");
-
-        return `${year}-${month}-${day}`;
+        return getDateKey(new Date());
     }
 
     function getDateKey(date) {
@@ -174,7 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
             day: "numeric",
             month: "short",
             year: "numeric"
-
         });
     }
 
@@ -202,68 +201,308 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 5. ADD WORKOUT
+    // 5. WORKOUT CALORIE ESTIMATE
     // ======================================
 
-    workoutForm?.addEventListener(
-        "submit",
-        event => {
+    const calorieRates = {
 
-            event.preventDefault();
+        walking: 3,
+        running: 9,
+        cycling: 6,
+        yoga: 2,
+        swimming: 7,
+        skipping: 10,
+        dancing: 5,
+        "strength training": 5,
+        "jumping jacks": 8,
+        stretching: 2,
+        hiking: 5,
+        other: 4
+    };
 
-            const name = workoutName.value.trim();
+    function calculateWorkoutCalories() {
 
-            const duration =
-                Number(workoutDuration.value);
+        if (!workoutName ||
+            !workoutDuration ||
+            !workoutCalories) return;
 
-            const calories =
-                Number(workoutCalories.value);
+        const activity = workoutName.value
+            .trim()
+            .toLowerCase();
 
-            if (
-                !name ||
-                !Number.isFinite(duration) ||
-                duration <= 0 ||
-                !Number.isFinite(calories) ||
-                calories < 0
-            ) {
-                alert(
-                    "Please enter valid workout details."
-                );
+        const duration = Number(
+            workoutDuration.value
+        );
 
-                return;
-            }
-
-            const workout = {
-
-                id: generateId(),
-                name: name,
-                duration: duration,
-                calories: calories,
-                date: getToday()
-
-            };
-
-            workouts.push(workout);
-
-            saveData();
-
-            workoutForm.reset();
-
-            renderWorkouts();
-            updateDashboard();
-            updateProgressChart();
-
+        if (
+            !activity ||
+            !Number.isFinite(duration) ||
+            duration <= 0
+        ) {
+            workoutCalories.value = "";
+            return;
         }
+
+        const rate = calorieRates[activity] || 4;
+
+        workoutCalories.value = Math.round(
+            rate * duration
+        );
+    }
+
+    durationButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            workoutDuration.value =
+                button.dataset.duration;
+
+            durationButtons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            calculateWorkoutCalories();
+        });
+    });
+
+    workoutDuration?.addEventListener("input", () => {
+
+        durationButtons.forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.duration === workoutDuration.value
+            );
+        });
+
+        calculateWorkoutCalories();
+    });
+
+    workoutName?.addEventListener(
+        "input",
+        calculateWorkoutCalories
     );
 
 
     // ======================================
-    // 6. WORKOUT HISTORY
+    // 6. ADD WORKOUT
+    // ======================================
+
+    workoutForm?.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const name = workoutName.value.trim();
+
+        const duration = Number(
+            workoutDuration.value
+        );
+
+        const calories = Number(
+            workoutCalories.value
+        );
+
+        if (
+            !name ||
+            !Number.isFinite(duration) ||
+            duration <= 0 ||
+            !Number.isFinite(calories) ||
+            calories < 0
+        ) {
+
+            alert("Please enter valid workout details.");
+
+            return;
+        }
+
+        const workout = {
+
+            id: generateId(),
+            name: name,
+            duration: duration,
+            calories: calories,
+            date: getToday()
+        };
+
+        workouts.push(workout);
+
+        saveData();
+
+        workoutForm.reset();
+
+        durationButtons.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        workoutCalories.value = "";
+
+        renderWorkouts();
+        updateDashboard();
+        updateProgressChart();
+    });
+
+
+    // ======================================
+    // 7. HOME - YOUR RECENT MOVES
+    // ======================================
+
+    function renderRecentWorkouts() {
+
+        if (!recentWorkouts) return;
+
+        recentWorkouts.innerHTML = "";
+
+        const todayWorkouts = [...workouts]
+            .reverse()
+            .filter(workout =>
+                workout.date === getToday()
+            );
+
+        if (todayWorkouts.length === 0) {
+
+            recentWorkouts.innerHTML = `
+                <p class="empty-message">
+                    No workouts completed today.
+                </p>
+            `;
+
+            return;
+        }
+
+        todayWorkouts.forEach(workout => {
+
+            const item = document.createElement("div");
+
+            item.className =
+                "history-item workout-item";
+
+            item.innerHTML = `
+                <div class="history-info">
+                    <h3>${escapeHTML(workout.name)}</h3>
+                    <span class="previous-workout-date">Today</span>
+                </div>
+                <div class="previous-workout-stats">
+                    <span class="previous-workout-duration"><strong>${workout.duration}</strong><small>MIN</small></span>
+                    <span class="previous-workout-calories"><strong>${workout.calories}</strong><small>KCAL</small></span>
+                </div>
+            `;
+
+            recentWorkouts.appendChild(item);
+        });
+    }
+
+
+    // ======================================
+    // 8. HOME - PREVIOUS 7 DAYS
+    // ======================================
+
+    function renderPreviousWorkouts() {
+
+        if (!previousWorkoutsHistory) return;
+
+        previousWorkoutsHistory.innerHTML = "";
+
+        const today = getToday();
+
+        const sevenDaysAgo = new Date();
+
+        sevenDaysAgo.setDate(
+            sevenDaysAgo.getDate() - 7
+        );
+
+        const startDate = getDateKey(sevenDaysAgo);
+
+        const previousWorkouts = [...workouts]
+            .reverse()
+            .filter(workout =>
+                workout.date >= startDate &&
+                workout.date < today
+            );
+
+        if (previousWorkouts.length === 0) {
+
+            previousWorkoutsHistory.innerHTML = `
+                <p class="empty-message">
+                    No workouts in the previous 7 days.
+                </p>
+            `;
+
+            return;
+        }
+
+        previousWorkouts.forEach(workout => {
+
+            const item = document.createElement("div");
+
+            item.className = "previous-workout-row";
+
+            item.innerHTML = `
+                <div class="previous-workout-details">
+                    <h3>${escapeHTML(workout.name)}</h3>
+                    <span class="previous-workout-date">${formatDate(workout.date)}</span>
+                </div>
+                <div class="previous-workout-stats">
+                    <span class="previous-workout-duration"><strong>${workout.duration}</strong><small>MIN</small></span>
+                    <span class="previous-workout-calories"><strong>${workout.calories}</strong><small>KCAL</small></span>
+                </div>
+            `;
+
+            previousWorkoutsHistory.appendChild(item);
+        });
+    }
+
+
+    // ======================================
+    // 9. HISTORY TOGGLE BUTTON
+    // ======================================
+
+    if (toggleWorkoutHistory &&
+        previousWorkoutsHistory) {
+
+        previousWorkoutsHistory.hidden = true;
+
+        previousWorkoutsHistory.style.display = "none";
+
+        toggleWorkoutHistory.addEventListener(
+            "click",
+            () => {
+
+                const isHidden =
+                    previousWorkoutsHistory.hidden;
+
+                previousWorkoutsHistory.hidden =
+                    !isHidden;
+
+                previousWorkoutsHistory.style.display =
+                    isHidden ? "flex" : "none";
+
+                toggleWorkoutHistory.textContent =
+                    isHidden
+                        ? "Hide Previous 7 Days ↑"
+                        : "View Previous 7 Days ↓";
+
+                toggleWorkoutHistory.setAttribute(
+                    "aria-expanded",
+                    String(isHidden)
+                );
+            }
+        );
+    }
+
+
+    // ======================================
+    // 10. YOUR TRAINING HISTORY
     // ======================================
 
     function renderWorkouts() {
 
         if (!workoutHistory) return;
+
+        if (scrollTrainingHistoryButton) {
+            scrollTrainingHistoryButton.hidden = true;
+        }
 
         workoutHistory.innerHTML = "";
 
@@ -271,7 +510,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             workoutHistory.innerHTML = `
                 <p class="empty-message">
-                    No workouts yet. Start your first workout!
+                    No workouts yet.
+                    Start your first workout!
                 </p>
             `;
 
@@ -282,48 +522,64 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const item = document.createElement("div");
 
-            item.className =
-                "history-item workout-item";
+            item.className = "training-history-row";
 
             item.innerHTML = `
-
-                <div class="history-info">
-
-                    <h3>
-                        ${escapeHTML(workout.name)}
-                    </h3>
-
-                    <p>
-                        ${workout.duration} min
-                        · ${workout.calories} kcal
-                    </p>
-
-                    <span>
-                        ${formatDate(workout.date)}
-                    </span>
-
+                <div class="previous-workout-details">
+                    <h3>${escapeHTML(workout.name)}</h3>
+                    <span class="previous-workout-date">${formatDate(workout.date)}</span>
                 </div>
-
+                <div class="previous-workout-stats">
+                    <span class="previous-workout-duration"><strong>${workout.duration}</strong><small>MIN</small></span>
+                    <span class="previous-workout-calories"><strong>${workout.calories}</strong><small>KCAL</small></span>
+                </div>
                 <button
                     type="button"
-                    class="delete-btn delete-button"
-                    aria-label="Delete workout"
+                    class="delete-btn delete-button training-history-delete"
+                    aria-label="Delete ${escapeHTML(workout.name)} workout"
+                    title="Delete workout"
                 >
-                    Delete
+                    &times;
                 </button>
-
             `;
 
             item.querySelector("button")
                 .addEventListener("click", () => {
 
                     deleteWorkout(workout.id);
-
                 });
 
             workoutHistory.appendChild(item);
-
         });
+
+        updateTrainingHistoryScrollButton();
+    }
+
+    function updateTrainingHistoryScrollButton() {
+
+        if (!workoutHistory || !scrollTrainingHistoryButton) return;
+
+        scrollTrainingHistoryButton.hidden =
+            workoutHistory.scrollTop + workoutHistory.clientHeight >=
+            workoutHistory.scrollHeight - 1;
+    }
+
+    if (workoutHistory && scrollTrainingHistoryButton) {
+
+        workoutHistory.addEventListener(
+            "scroll",
+            updateTrainingHistoryScrollButton
+        );
+
+        scrollTrainingHistoryButton.addEventListener(
+            "click",
+            () => {
+                workoutHistory.scrollBy({
+                    top: workoutHistory.clientHeight,
+                    behavior: "smooth"
+                });
+            }
+        );
     }
 
     function deleteWorkout(id) {
@@ -341,82 +597,111 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 7. FOOD CALORIE DATABASE
+    // 11. FOOD CALORIE DATABASE
     // ======================================
 
     const foodDatabase = {
 
-        apple: 95,
-        banana: 105,
-        rice: 130,
-        roti: 100,
-        bread: 80,
-        milk: 150,
-        egg: 78,
-        paneer: 265,
-        dal: 160
+    apple: { calories: 95, unit: "piece", base: 1 },
+    banana: { calories: 105, unit: "piece", base: 1 },
+    rice: { calories: 130, unit: "g", base: 100 },
+    roti: { calories: 100, unit: "piece", base: 1 },
+    bread: { calories: 80, unit: "slice", base: 1 },
+    milk: { calories: 150, unit: "ml", base: 100 },
+    egg: { calories: 78, unit: "piece", base: 1 },
+    paneer: { calories: 265, unit: "g", base: 100 },
+    dal: { calories: 160, unit: "g", base: 100 }
+};
 
-    };
 
-    // Approximate calories per listed serving.
-    // Actual calories depend on serving size.
+// ======================================
+// FOOD QUANTITY UNIT
+// ======================================
 
-    calorieForm?.addEventListener(
-        "submit",
-        event => {
+const foodQuantityLabel = document.getElementById(
+    "foodQuantityLabel"
+);
 
-            event.preventDefault();
+const foodQuantityHint = document.getElementById(
+    "foodQuantityHint"
+);
 
-            const name = foodName.value;
+foodName?.addEventListener("change", () => {
 
-            const quantity =
-                Number(foodQuantity.value);
+    const selectedFood = foodDatabase[foodName.value];
 
-            if (
-                !(name in foodDatabase) ||
-                !Number.isInteger(quantity) ||
-                quantity < 1
-            ) {
+    if (!selectedFood) {
 
-                alert(
-                    "Please select food and enter a valid quantity."
-                );
+        foodQuantityLabel.textContent = "Quantity";
 
-                return;
-            }
+        foodQuantity.placeholder = "Enter quantity";
 
-            const calories =
-                foodDatabase[name] * quantity;
+        foodQuantityHint.textContent =
+            "Select a food item to see the quantity unit.";
 
-            const food = {
+        return;
+    }
 
-                id: generateId(),
+    const unit = selectedFood.unit;
 
-                name: name,
+    foodQuantityLabel.textContent = `Quantity (${unit})`;
 
-                quantity: quantity,
+    foodQuantity.placeholder = `Enter quantity in ${unit}`;
 
-                calories: calories,
+    foodQuantityHint.textContent = `Enter quantity in ${unit}.`;
+});
 
-                date: getToday()
+    // ======================================
+    // 12. ADD FOOD
+    // ======================================
 
-            };
+    calorieForm?.addEventListener("submit", event => {
 
-            foods.push(food);
+        event.preventDefault();
 
-            saveData();
+        const name = foodName.value;
 
-            calorieForm.reset();
+        const quantity = Number(
+            foodQuantity.value
+        );
 
-            renderFoods();
-            updateDashboard();
+        if (
+            !(name in foodDatabase) ||
+            !Number.isFinite(quantity) ||
+            quantity < 0
+        ) {
 
+            alert(
+                "Please select food and enter a valid quantity."
+            );
+
+            return;
         }
-    );
+
+        const food = {
+
+            id: generateId(),
+            name: name,
+            quantity: quantity,
+            unit: foodDatabase[name].unit,
+            calories: Math.round((foodDatabase[name].calories * quantity) /foodDatabase[name].base),
+            date: getToday()
+        };
+
+        foods.push(food);
+
+        saveData();
+
+        calorieForm.reset();
+        foodName.dispatchEvent(new Event("change"));
+
+        renderFoods();
+        updateDashboard();
+    });
 
 
     // ======================================
-    // 8. FOOD HISTORY
+    // 13. FOOD HISTORY
     // ======================================
 
     function renderFoods() {
@@ -425,9 +710,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         foodHistory.innerHTML = "";
 
-        const todayFoods = foods.filter(
-            food => food.date === getToday()
-        );
+        const todayFoods = [...foods]
+            .reverse()
+            .filter(food =>
+                food.date === getToday()
+            );
 
         if (todayFoods.length === 0) {
 
@@ -440,7 +727,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        [...todayFoods].reverse().forEach(food => {
+        todayFoods.forEach(food => {
 
             const item = document.createElement("div");
 
@@ -476,18 +763,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 >
                     Delete
                 </button>
-
             `;
 
             item.querySelector("button")
                 .addEventListener("click", () => {
 
                     deleteFood(food.id);
-
                 });
 
             foodHistory.appendChild(item);
-
         });
     }
 
@@ -505,133 +789,163 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 9. DASHBOARD STATISTICS
+    // 14. TODAY'S WORKOUT SNAPSHOT
     // ======================================
 
-    function updateDashboard() {
+    function renderTodaySnapshot(todayWorkouts) {
 
-        const workoutCount = workouts.length;
+        const namesContainer =
+            document.getElementById("todayWorkoutNames");
 
-        const minutes = workouts.reduce(
-            (total, workout) =>
-                total + workout.duration,
-            0
-        );
+        const minutesContainer =
+            document.getElementById("todayWorkoutMinutes");
 
-        const calories = workouts.reduce(
-            (total, workout) =>
-                total + workout.calories,
-            0
-        );
+        const caloriesContainer =
+            document.getElementById("todayWorkoutCalories");
 
-        setText(
-            totalWorkouts,
-            workoutCount
-        );
+        if (
+            !namesContainer ||
+            !minutesContainer ||
+            !caloriesContainer
+        ) return;
 
-        setText(
-            totalMinutes,
-            minutes
-        );
+        namesContainer.innerHTML = "";
+        minutesContainer.innerHTML = "";
+        caloriesContainer.innerHTML = "";
 
-        setText(
-            totalCalories,
-            calories
-        );
+        if (todayWorkouts.length === 0) {
 
-        const todayCalories = foods
-            .filter(
-                food => food.date === getToday()
-            )
-            .reduce(
-                (total, food) =>
-                    total + food.calories,
-                0
-            );
+            namesContainer.innerHTML = `
+                <p class="snapshot-empty">
+                    No workouts yet today.
+                </p>
+            `;
 
-        setText(
-            dailyCalories,
-            `${todayCalories} kcal`);
+            minutesContainer.innerHTML = `
+                <p class="snapshot-empty">
+                    Start your first activity today.
+                </p>
+            `;
 
-        renderRecentWorkouts();
-
-        updateWeeklyChart();
-    }
-
-
-    // ======================================
-    // 10. RECENT WORKOUTS
-    // ======================================
-
-    function renderRecentWorkouts() {
-
-        if (!recentWorkouts) return;
-
-        recentWorkouts.innerHTML = "";
-
-        if (workouts.length === 0) {
-
-            recentWorkouts.innerHTML = `
-                <p class="empty-message">
-                    Your fitness journey starts here.
+            caloriesContainer.innerHTML = `
+                <p class="snapshot-empty">
+                    No calories recorded today.
                 </p>
             `;
 
             return;
         }
 
-        [...workouts]
-            .reverse()
-            .slice(0, 3)
-            .forEach(workout => {
+        todayWorkouts.forEach(workout => {
 
-                const item =
-                    document.createElement("div");
+            const name = escapeHTML(workout.name);
 
-                item.className =
-                    "history-item workout-item";
+            const duration = Number(
+                workout.duration
+            );
 
-                item.innerHTML = `
+            const calories = Number(
+                workout.calories
+            );
 
-                    <div class="history-info">
+            namesContainer.insertAdjacentHTML(
+                "beforeend",
+                `
+                <div class="snapshot-row">
+                    <span>${name}</span>
+                </div>
+                `
+            );
 
-                        <h3>
-                            ${escapeHTML(workout.name)}
-                        </h3>
+            minutesContainer.insertAdjacentHTML(
+                "beforeend",
+                `
+                <div class="snapshot-row">
+                    <span>${name}</span>
+                    <strong>${duration} min</strong>
+                </div>
+                `
+            );
 
-                        <p>
-                            ${workout.duration} min
-                            · ${workout.calories} kcal
-                        </p>
-
-                    </div>
-
-                    <span>
-                        ${formatDate(workout.date)}
-                    </span>
-
-                `;
-
-                recentWorkouts.appendChild(item);
-
-            });
+            caloriesContainer.insertAdjacentHTML(
+                "beforeend",
+                `
+                <div class="snapshot-row">
+                    <span>${name}</span>
+                    <strong>${calories} kcal</strong>
+                </div>
+                `
+            );
+        });
     }
 
 
     // ======================================
-    // 11. CHART THEME
+    // 15. DASHBOARD STATISTICS
+    // ======================================
+
+    function updateDashboard() {
+
+        const todayWorkouts = workouts.filter(
+            workout => workout.date === getToday()
+        );
+
+        const workoutCount =
+            todayWorkouts.length;
+
+        const minutes = todayWorkouts.reduce(
+            (total, workout) =>
+                total + Number(workout.duration),
+            0
+        );
+
+        const calories = todayWorkouts.reduce(
+            (total, workout) =>
+                total + Number(workout.calories),
+            0
+        );
+
+        setText(totalWorkouts, workoutCount);
+
+        setText(totalMinutes, minutes);
+
+        setText(totalCalories, calories);
+
+        renderTodaySnapshot(todayWorkouts);
+
+        const todayCalories = foods
+            .filter(food =>
+                food.date === getToday()
+            )
+            .reduce(
+                (total, food) =>
+                    total + Number(food.calories),
+                0
+            );
+
+        setText(
+            dailyCalories,
+            `${todayCalories} kcal`
+        );
+
+        renderRecentWorkouts();
+
+        renderPreviousWorkouts();
+
+        updateWeeklyChart();
+    }
+
+
+    // ======================================
+    // 16. CHART THEME
     // ======================================
 
     const chartColors = {
 
         primary: "#D9F542",
-
         secondary: "#EAF5B5",
-
         text: "#94A3B8",
-
         grid: "#334155"
-
     };
 
     function chartOptions() {
@@ -647,7 +961,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 legend: {
                     display: false
                 }
-
             },
 
             scales: {
@@ -661,7 +974,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     grid: {
                         display: false
                     }
-
                 },
 
                 y: {
@@ -675,17 +987,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     grid: {
                         color: chartColors.grid
                     }
-
                 }
-
             }
-
         };
     }
 
 
     // ======================================
-    // 12. WEEKLY ACTIVITY CHART
+    // 17. WEEKLY ACTIVITY CHART
     // ======================================
 
     function updateWeeklyChart() {
@@ -694,10 +1003,7 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("weeklyChart");
 
         if (!canvas ||
-            typeof Chart === "undefined") {
-
-            return;
-        }
+            typeof Chart === "undefined") return;
 
         const labels = [];
 
@@ -718,19 +1024,16 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const minutes = workouts
-
-                .filter(
-                    workout => workout.date === key
+                .filter(workout =>
+                    workout.date === key
                 )
-
                 .reduce(
                     (total, workout) =>
-                        total + workout.duration,
+                        total + Number(workout.duration),
                     0
                 );
 
             values.push(minutes);
-
         }
 
         if (weeklyChart) {
@@ -743,7 +1046,6 @@ document.addEventListener("DOMContentLoaded", () => {
             weeklyChart.update();
 
             return;
-
         }
 
         weeklyChart = new Chart(canvas, {
@@ -768,21 +1070,17 @@ document.addEventListener("DOMContentLoaded", () => {
                         borderRadius: 8,
 
                         maxBarThickness: 35
-
                     }
-
                 ]
-
             },
 
             options: chartOptions()
-
         });
     }
 
 
     // ======================================
-    // 13. PROGRESS CHART
+    // 18. PROGRESS CHART
     // ======================================
 
     function updateProgressChart() {
@@ -791,13 +1089,16 @@ document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("progressChart");
 
         if (!canvas ||
-            typeof Chart === "undefined") {
-
-            return;
-        }
+            typeof Chart === "undefined") return;
 
         const filter =
-            chartFilter?.value.toLowerCase() || "weekly";
+            chartFilter?.value.toLowerCase() ||
+            "weekly";
+        const isCalories = filter === "calories";
+        const metric = isCalories ? "calories" : "duration";
+        const metricLabel = isCalories
+            ? "Calories Burned (kcal)"
+            : "Workout Duration (minutes)";
 
         let days = 7;
 
@@ -808,23 +1109,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             days = 30;
 
-        } else if (
-            filter.includes("14")
-        ) {
+        } else if (filter.includes("14")) {
 
             days = 14;
-
         }
 
         const labels = [];
 
         const values = [];
 
-        for (
-            let i = days - 1;
-            i >= 0;
-            i--
-        ) {
+        for (let i = days - 1; i >= 0; i--) {
 
             const date = new Date();
 
@@ -833,31 +1127,24 @@ document.addEventListener("DOMContentLoaded", () => {
             const key = getDateKey(date);
 
             labels.push(
+                date.toLocaleDateString("en-IN", {
 
-                date.toLocaleDateString(
-                    "en-IN",
-                    {
-                        day: "numeric",
-                        month: "short"
-                    }
-                )
-
+                    day: "numeric",
+                    month: "short"
+                })
             );
 
-            const minutes = workouts
-
-                .filter(
-                    workout => workout.date === key
+            const total = workouts
+                .filter(workout =>
+                    workout.date === key
                 )
-
                 .reduce(
                     (total, workout) =>
-                        total + workout.duration,
+                        total + Number(workout[metric]),
                     0
                 );
 
-            values.push(minutes);
-
+            values.push(total);
         }
 
         if (progressChart) {
@@ -865,16 +1152,27 @@ document.addEventListener("DOMContentLoaded", () => {
             progressChart.data.labels =
                 labels;
 
+            progressChart.data.datasets[0].label =
+                isCalories ? "Calories Burned" : "Workout Minutes";
+
             progressChart.data.datasets[0].data =
                 values;
+
+            progressChart.options.scales.y.title.text =
+                metricLabel;
 
             progressChart.update();
 
             return;
-
         }
 
         const options = chartOptions();
+
+        options.scales.y.title = {
+            display: true,
+            text: metricLabel,
+            color: chartColors.text
+        };
 
         options.elements = {
 
@@ -886,7 +1184,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 radius: 4,
                 hoverRadius: 6
             }
-
         };
 
         progressChart = new Chart(canvas, {
@@ -901,7 +1198,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     {
 
-                        label: "Workout Minutes",
+                        label: isCalories
+                            ? "Calories Burned"
+                            : "Workout Minutes",
 
                         data: values,
 
@@ -917,15 +1216,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                         pointBackgroundColor:
                             chartColors.primary
-
                     }
-
                 ]
-
             },
 
             options: options
-
         });
     }
 
@@ -936,7 +1231,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ======================================
-    // 14. INITIALIZE APPLICATION
+    // 19. INITIALIZE APPLICATION
     // ======================================
 
     function initializeApp() {
@@ -953,5 +1248,52 @@ document.addEventListener("DOMContentLoaded", () => {
             "FitTrack initialized successfully!"
         );
     }
+
+
+    // Refresh data when returning to page
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (!document.hidden) {
+
+                renderWorkouts();
+
+                renderFoods();
+
+                updateDashboard();
+
+                updateProgressChart();
+            }
+        }
+    );
+
+
+    // Check for a new calendar day
+
+    let lastDate = getToday();
+
+    setInterval(() => {
+
+        const currentDate = getToday();
+
+        if (currentDate !== lastDate) {
+
+            lastDate = currentDate;
+
+            renderWorkouts();
+
+            renderFoods();
+
+            updateDashboard();
+
+            updateProgressChart();
+        }
+
+    }, 60000);
+
+
     initializeApp();
-});    
+
+});

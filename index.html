@@ -3,27 +3,22 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FitTrack | Beyond Your Limits</title>
 
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Chart Library -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Sidebar -->
+    <!-- DESKTOP SIDEBAR -->
     <aside class="sidebar">
 
         <div class="brand">
-            <div class="brand-logo">F.</div>
-
+            <div class="brand-logo">F</div>
             <div>
                 <h2>FitTrack</h2>
                 <p>Move Better. Live Stronger.</p>
@@ -33,47 +28,36 @@
         <p class="menu-title">WORKSPACE</p>
 
         <nav class="navigation">
-
-            <button class="nav-link active"
-                    data-page="home">
-                <span>01</span>
-                Home
+            <button class="nav-link active" data-page="home">
+                <span>01</span> Home
             </button>
 
-            <button class="nav-link"
-                    data-page="workout">
-                <span>02</span>
-                Workouts
+            <button class="nav-link" data-page="workout">
+                <span>02</span> Workouts
             </button>
 
-            <button class="nav-link"
-                    data-page="progress">
-                <span>03</span>
-                Progress
+            <button class="nav-link" data-page="progress">
+                <span>03</span> Progress
             </button>
 
-            <button class="nav-link"
-                    data-page="calories">
-                <span>04</span>
-                Calories
+            <button class="nav-link" data-page="calories">
+                <span>04</span> Calories
             </button>
-
         </nav>
 
         <div class="sidebar-footer">
             <p>BETTER EVERY DAY.</p>
-            <h3>Small steps create
-                big changes.</h3>
+            <h3>Small steps create big changes.</h3>
             <span>YOUR JOURNEY STARTS HERE.</span>
         </div>
 
     </aside>
 
 
-    <!-- Main Content -->
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- Home Page -->
+        <!-- HOME PAGE -->
         <section id="home" class="page active">
 
             <header class="page-header">
@@ -89,15 +73,9 @@
                 </div>
             </header>
 
-
-            <!-- Hero -->
             <section class="hero">
-
                 <div class="hero-content">
-
-                    <p class="hero-label">
-                        BUILT FOR YOUR JOURNEY
-                    </p>
+                    <p class="hero-label">BUILT FOR YOUR JOURNEY</p>
 
                     <h2>
                         Small Steps.<br>
@@ -105,31 +83,30 @@
                     </h2>
 
                     <p>
-                        Build better habits, track your activity
-                        and celebrate your progress, one day at a time.
+                        Welcome to FitTrack! Record your workouts,
+                        track your food and view your activity progress
+                        — all in one place.
                     </p>
 
-                    <button id="startWorkout"
-                            class="primary-btn">
-                        Start Your Workout
-                        <span>→</span>
+                    <button id="startWorkout" class="primary-btn">
+                        Start Your Workout <span>→</span>
                     </button>
-
                 </div>
 
                 <div class="hero-number">01 / THE JOURNEY</div>
-
             </section>
 
 
-            <!-- Statistics -->
+            <!-- STATISTICS -->
             <section class="section-block">
-
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">THE NUMBERS THAT MATTER</p>
                         <h2>Your Fitness Snapshot</h2>
-                        <p>A quick look at everything you've achieved.</p>
+                        <p>
+                            These numbers show your recorded workouts
+                            and daily food entries.
+                        </p>
                     </div>
                 </div>
 
@@ -140,9 +117,9 @@
                             <span>WORKOUTS</span>
                             <span class="stat-icon">↗️</span>
                         </div>
-
                         <h3 id="totalWorkouts">0</h3>
                         <p>Sessions completed</p>
+                        <div id="todayWorkoutNames" class="snapshot-details"></div>
                     </article>
 
                     <article class="stat-card">
@@ -150,151 +127,139 @@
                             <span>ACTIVE MINUTES</span>
                             <span class="stat-icon">◷</span>
                         </div>
-
                         <h3 id="totalMinutes">0</h3>
                         <p>Minutes of movement</p>
+                        <div id="todayWorkoutMinutes" class="snapshot-details"></div>
                     </article>
 
                     <article class="stat-card">
                         <div class="stat-top">
-                            <span>FOOD CALORIES</span>
+                            <span>CALORIES BURNED</span>
                             <span class="stat-icon">✦</span>
                         </div>
-
                         <h3 id="totalCalories">0</h3>
                         <p>Calories logged today</p>
+                        <div id="todayWorkoutCalories" class="snapshot-details"></div>
                     </article>
 
                 </div>
-
             </section>
 
 
-            <!-- Weekly Chart -->
+            <!-- WEEKLY CHART -->
             <section class="section-block">
-
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">CONSISTENCY CREATES CHANGE</p>
                         <h2>Your Activity, Visualized</h2>
-                        <p>See how your weekly activity is taking shape.</p>
+                        <p>
+                            Each bar represents your recorded workout
+                            minutes for a day.
+                        </p>
                     </div>
                 </div>
 
                 <div class="content-card chart-card">
                     <canvas id="weeklyChart"></canvas>
                 </div>
-
             </section>
 
 
-            <!-- Quick Actions -->
+            <!-- QUICK ACTIONS -->
             <section class="section-block">
-
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">DON'T WAIT FOR TOMORROW</p>
                         <h2>Make Your Next Move</h2>
-                        <p>Take control of your routine with quick actions.</p>
+                        <p>Choose what you want to do next.</p>
                     </div>
                 </div>
 
                 <div class="quick-grid">
 
-                    <button id="quickWorkout"
-                            class="quick-card">
-
+                    <button id="quickWorkout" class="quick-card">
                         <span class="quick-icon">01</span>
-
                         <div>
                             <h3>Log a Workout</h3>
-                            <p>Make every session count.</p>
+                            <p>Record your daily activity.</p>
                         </div>
-
                         <span class="quick-arrow">↗️</span>
-
                     </button>
 
-                    <button id="quickCalories"
-                            class="quick-card">
-
+                    <button id="quickCalories" class="quick-card">
                         <span class="quick-icon">02</span>
-
                         <div>
                             <h3>Track Your Food</h3>
-                            <p>Stay mindful of your nutrition.</p>
+                            <p>Record your food entries.</p>
                         </div>
-
                         <span class="quick-arrow">↗️</span>
-
                     </button>
 
                 </div>
-
             </section>
 
 
-            <!-- Recent Activity -->
+            <!-- RECENT ACTIVITY -->
             <section class="section-block">
-
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">EVERY EFFORT COUNTS</p>
                         <h2>Your Recent Moves</h2>
-                        <p>A little progress is still progress.</p>
+                        <p>Your recently saved workouts appear here.</p>
                     </div>
                 </div>
 
                 <div class="content-card">
-                    <div id="recentWorkouts"
-                         class="history-list">
-                    </div>
-                </div>
+                    <div id="recentWorkouts" class="history-list"></div>
 
+                    <button type="button" id="toggleWorkoutHistory"
+                        class="history-toggle-btn"
+                        aria-expanded="false"
+                        aria-controls="previousWorkoutsHistory">
+                        View Previous 7 Days ↓
+                    </button>
+
+                    <div id="previousWorkoutsHistory"
+                        class="history-list" hidden style="display: none;"></div>
+                </div>
             </section>
 
         </section>
 
 
-        <!-- Workout Page -->
+        <!-- WORKOUT PAGE -->
         <section id="workout" class="page">
 
             <header class="page-header">
                 <div>
                     <p class="eyebrow">SHOW UP FOR YOURSELF</p>
                     <h1>Your <span>Workouts.</span></h1>
-                    <p>Track your training and make every session count.</p>
+                    <p>Record your activity and track your workout history.</p>
                 </div>
 
-                <div class="header-tag">
-                    01 / MOVE
-                </div>
+                <div class="header-tag">01 / MOVE</div>
             </header>
 
             <div class="inner-hero workout-hero">
-
                 <p class="eyebrow">PROGRESS STARTS WITH ACTION</p>
-
-                <h2>Stronger than<br>
-                    <span>yesterday.</span>
-                </h2>
-
+                <h2>Stronger than<br><span>yesterday.</span></h2>
                 <p>
-                    Log your workouts, build consistency and
-                    see how far you've come.
+                    Choose an activity, enter its duration
+                    and save your workout.
                 </p>
-
             </div>
 
-
-            <!-- Workout Form -->
+            <!-- WORKOUT FORM -->
             <section class="section-block">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">LET'S GET MOVING</p>
                         <h2>Log Your Workout</h2>
-                        <p>Record the effort you put in today.</p>
+                        <p>
+                            Select your activity and enter how long
+                            you performed it.
+                        </p>
                     </div>
                 </div>
 
@@ -302,45 +267,121 @@
 
                     <form id="workoutForm">
 
+                        <!-- WORKOUT NAME -->
                         <div class="form-group">
+
                             <label for="workoutName">
-                                Workout Name
+                                Choose Your Workout
                             </label>
 
-                            <input type="text"
-                                   id="workoutName"
-                                   placeholder="e.g. Running, Yoga"
-                                   required>
+                            <input
+                                type="text"
+                                id="workoutName"
+                                list="workoutOptions"
+                                placeholder="Select or type a workout..."
+                                autocomplete="off"
+                                required
+                            >
+
+                            <datalist id="workoutOptions">
+                                <option value="Walking">
+                                <option value="Running">
+                                <option value="Cycling">
+                                <option value="Yoga">
+                                <option value="Swimming">
+                                <option value="Skipping">
+                                <option value="Dancing">
+                                <option value="Strength Training">
+                                <option value="Jumping Jacks">
+                                <option value="Stretching">
+                                <option value="Hiking">
+                                <option value="Other">
+                            </datalist>
+
+                            <small>
+                                Choose a suggestion or type your own activity.
+                            </small>
+
                         </div>
 
+
+                        <!-- WORKOUT DURATION -->
                         <div class="form-group">
+
                             <label for="workoutDuration">
-                                Duration (minutes)
+                                Workout Duration
                             </label>
 
-                            <input type="number"
-                                   id="workoutDuration"
-                                   min="1"
-                                   placeholder="e.g. 30"
-                                   required>
+                            <input
+                                type="number"
+                                id="workoutDuration"
+                                min="1"
+                                placeholder="Enter duration in minutes"
+                                required
+                            >
+
+                            <div class="duration-options">
+
+                                <button
+                                    type="button"
+                                    class="duration-btn"
+                                    data-duration="15">
+                                    15 min
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="duration-btn"
+                                    data-duration="30">
+                                    30 min
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="duration-btn"
+                                    data-duration="45">
+                                    45 min
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="duration-btn"
+                                    data-duration="60">
+                                    60 min
+                                </button>
+
+                            </div>
+
+                            <small>
+                                Select a quick duration or enter your own minutes.
+                            </small>
+
                         </div>
 
+
+                        <!-- ESTIMATED CALORIES -->
                         <div class="form-group">
+
                             <label for="workoutCalories">
-                                Calories Burned (kcal)
+                                Estimated Calories Burned
                             </label>
 
-                            <input type="number"
-                                   id="workoutCalories"
-                                   min="0"
-                                   placeholder="e.g. 200"
-                                   required>
+                            <input
+                                type="number"
+                                id="workoutCalories"
+                                placeholder="Calculated automatically"
+                                readonly
+                            >
+
+                            <small>
+                                This is an approximate estimate, not an exact measurement.
+                            </small>
+
                         </div>
 
-                        <button type="submit"
-                                class="primary-btn">
-                            Add Workout
-                            <span>→</span>
+
+                        <button type="submit" class="primary-btn">
+                            Save My Workout <span>→</span>
                         </button>
 
                     </form>
@@ -350,21 +391,26 @@
             </section>
 
 
-            <!-- Workout History -->
+            <!-- WORKOUT HISTORY -->
             <section class="section-block">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">LOOK HOW FAR YOU'VE COME</p>
                         <h2>Your Training History</h2>
-                        <p>Every session tells a part of your story.</p>
+                        <p>View the workouts you have saved.</p>
                     </div>
                 </div>
 
                 <div class="content-card">
-                    <div id="workoutHistory"
-                         class="history-list">
-                    </div>
+                   <div id="workoutHistory" class="history-list training-history-list"></div>
+                   <button type="button"
+                       id="scrollTrainingHistory"
+                       class="history-toggle-btn training-history-scroll-btn"
+                       aria-controls="workoutHistory"
+                       hidden>
+                       Scroll to older workouts ↓
+                   </button>
                 </div>
 
             </section>
@@ -372,125 +418,105 @@
         </section>
 
 
-        <!-- Progress Page -->
+        <!-- PROGRESS PAGE -->
         <section id="progress" class="page">
 
             <header class="page-header">
                 <div>
                     <p class="eyebrow">TRUST THE PROCESS</p>
                     <h1>Your <span>Growth.</span></h1>
-                    <p>Turn your everyday efforts into meaningful progress.</p>
+                    <p>Understand your recorded workout activity.</p>
                 </div>
 
-                <div class="header-tag">
-                    02 / GROW
-                </div>
+                <div class="header-tag">02 / GROW</div>
             </header>
 
             <div class="inner-hero progress-hero">
-
                 <p class="eyebrow">BETTER EVERY DAY</p>
-
-                <h2>Progress over<br>
-                    <span>perfection.</span>
-                </h2>
-
+                <h2>Progress over<br><span>perfection.</span></h2>
                 <p>
-                    Understand your activity through simple
-                    charts and celebrate your consistency.
+                    Explore your workout duration and estimated
+                    calories through simple charts.
                 </p>
-
             </div>
 
-
-            <!-- Progress Chart -->
             <section class="section-block">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">YOUR JOURNEY IN NUMBERS</p>
                         <h2>See Your Progress</h2>
-                        <p>Explore your recorded workout activity.</p>
+                        <p>
+                            Select what you want to see in your chart.
+                        </p>
                     </div>
 
                     <select id="chartFilter">
-                        <option value="duration">
-                            Workout Duration
-                        </option>
-
-                        <option value="calories">
-                            Calories Burned
-                        </option>
+                        <option value="duration">Workout Duration</option>
+                        <option value="calories">Calories Burned</option>
                     </select>
-
                 </div>
 
                 <div class="content-card chart-card">
+
+                    <p class="chart-help">
+                        Duration shows workout time in minutes.
+                        Calories shows estimated calories burned.
+                    </p>
+
                     <canvas id="progressChart"></canvas>
+
                 </div>
 
             </section>
 
-
             <section class="section-block">
-
                 <div class="content-card quote-card">
-
                     <p class="eyebrow">A LITTLE REMINDER</p>
-
                     <h2>
                         You don't have to be perfect.
                         You just have to keep going.
                     </h2>
-
                     <p>ONE STEP. ONE DAY. ONE MOVE AT A TIME.</p>
-
                 </div>
-
             </section>
 
         </section>
 
 
-        <!-- Calories Page -->
+        <!-- NUTRITION PAGE -->
         <section id="calories" class="page">
 
             <header class="page-header">
                 <div>
                     <p class="eyebrow">FUEL YOUR EVERYDAY</p>
                     <h1>Nutrition <span>Tracker.</span></h1>
-                    <p>Understand what you eat and build mindful habits.</p>
+                    <p>Record your meals and understand your food intake.</p>
                 </div>
 
-                <div class="header-tag">
-                    03 / FUEL
-                </div>
+                <div class="header-tag">03 / FUEL</div>
             </header>
 
             <div class="inner-hero calories-hero">
-
                 <p class="eyebrow">NOURISH YOUR JOURNEY</p>
-
-                <h2>Good food.<br>
-                    <span>Good energy.</span>
-                </h2>
-
-                <p>
-                    Keep a simple record of your meals
-                    and explore your daily calorie intake.
+                <h2>Good food.<br><span>Good energy.</span></h2>
+                <p>Select your food and serving quantity
+                   to calculate an approximate calorie total.
                 </p>
-
             </div>
 
 
-            <!-- Calorie Calculator -->
+            <!-- FOOD FORM -->
             <section class="section-block">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">KNOW WHAT YOU EAT</p>
                         <h2>Calorie Calculator</h2>
-                        <p>Add a food item and its serving quantity.</p>
+                        <p>
+                            Select a food item and enter the quantity
+                            you consumed.
+                        </p>
                     </div>
                 </div>
 
@@ -500,51 +526,20 @@
 
                         <div class="form-group">
 
-                            <label for="foodName">
-                                Select Food
-                            </label>
+                            <label for="foodName">Select Food</label>
 
                             <select id="foodName" required>
 
-                                <option value="">
-                                    Choose a food
-                                </option>
-
-                                <option value="apple">
-                                    Apple
-                                </option>
-
-                                <option value="banana">
-                                    Banana
-                                </option>
-
-                                <option value="rice">
-                                    Rice
-                                </option>
-
-                                <option value="roti">
-                                    Roti
-                                </option>
-
-                                <option value="bread">
-                                    Bread
-                                </option>
-
-                                <option value="milk">
-                                    Milk
-                                </option>
-
-                                <option value="egg">
-                                    Egg
-                                </option>
-
-                                <option value="paneer">
-                                    Paneer
-                                </option>
-
-                                <option value="dal">
-                                    Dal
-                                </option>
+                                <option value="">Choose a food</option>
+                                <option value="apple">Apple</option>
+                                <option value="banana">Banana</option>
+                                <option value="rice">Rice</option>
+                                <option value="roti">Roti</option>
+                                <option value="bread">Bread</option>
+                                <option value="milk">Milk</option>
+                                <option value="egg">Egg</option>
+                                <option value="paneer">Paneer</option>
+                                <option value="dal">Dal</option>
 
                             </select>
 
@@ -552,22 +547,25 @@
 
                         <div class="form-group">
 
-                            <label for="foodQuantity">
-                                Quantity
-                            </label>
+                            <label for="foodQuantity" id="foodQuantityLabel">Quantity</label>
 
-                            <input type="number"
-                                   id="foodQuantity"
-                                   min="1"
-                                   placeholder="e.g. 1"
-                                   required>
+                            <input
+                                type="number"
+                                id="foodQuantity"
+                                min="0.1"
+                                step="any"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                            <small id="foodQuantityHint">
+                                Select a food item to see the quantity unit.
+                            </small>
 
                         </div>
 
-                        <button type="submit"
-                                class="primary-btn">
-                            Add Food
-                            <span>→</span>
+                        <button type="submit" class="primary-btn">
+                            Add Food <span>→</span>
                         </button>
 
                     </form>
@@ -577,14 +575,14 @@
             </section>
 
 
-            <!-- Food History -->
+            <!-- FOOD HISTORY -->
             <section class="section-block">
 
                 <div class="section-heading">
                     <div>
                         <p class="eyebrow">A MINDFUL DAILY ROUTINE</p>
                         <h2>Today's Food Log</h2>
-                        <p>Keep track of the foods you've recorded.</p>
+                        <p>View your saved food entries and calorie estimates.</p>
                     </div>
                 </div>
 
@@ -594,9 +592,7 @@
 
                     <h3 id="dailyCalories">0 kcal</h3>
 
-                    <div id="foodHistory"
-                         class="history-list">
-                    </div>
+                    <div id="foodHistory" class="history-list"></div>
 
                 </div>
 
@@ -605,20 +601,92 @@
         </section>
 
 
-        <!-- Footer -->
-        <footer class="main-footer">
+       
+       <!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
 
-            <div>
-                <h3>FitTrack<span>.</span></h3>
-                <p>Move Better. Live Stronger.</p>
+    <button class="nav-link active" data-page="home">
+        <span class="mobile-nav-icon">⌂</span>
+        <span class="mobile-nav-label">Home</span>
+    </button>
+
+    <button class="nav-link" data-page="workout">
+        <span class="mobile-nav-icon">✦</span>
+        <span class="mobile-nav-label">Workout</span>
+    </button>
+
+    <button class="nav-link" data-page="progress">
+        <span class="mobile-nav-icon">▥</span>
+        <span class="mobile-nav-label">Progress</span>
+    </button>
+
+    <button class="nav-link" data-page="calories">
+        <span class="mobile-nav-icon">♧</span>
+        <span class="mobile-nav-label">Nutrition</span>
+    </button>
+
+</nav>
+
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <p class="footer-label">YOUR FITNESS. YOUR JOURNEY.</p>
+
+            <h2>FitTrack<span>.</span></h2>
+
+            <p class="footer-description">
+                A better version of you starts with
+                the choices you make every day.
+                Stay active. Stay consistent.
+            </p>
+
+        </div>
+
+        <div class="footer-navigation">
+
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+
+                <a href="#" data-page="home">Home</a>
+                <a href="#" data-page="workout">Workouts</a>
+                <a href="#" data-page="progress">Progress</a>
+                <a href="#" data-page="calories">Nutrition</a>
             </div>
 
-            <p>BUILD BETTER HABITS. ONE DAY AT A TIME.</p>
+            <div class="footer-column">
+                <h3>OUR PHILOSOPHY</h3>
 
-        </footer>
+                <p>Consistency over perfection.</p>
+                <p>Progress over excuses.</p>
+                <p>Movement is a lifestyle.</p>
+            </div>
 
-    </main>
+        </div>
 
+    </div>
+
+
+    <div class="footer-highlight">
+        <h2>MAKE EVERY<br><span>MOVE COUNT.</span></h2>
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 FITTRACK. ALL RIGHTS RESERVED.</p>
+
+        <p>BUILT FOR A STRONGER TOMORROW.</p>
+
+        <a href="#home">BACK TO TOP ↑</a>
+
+    </div>
+
+</footer>
+</main>
 </body>
-
 </html>
